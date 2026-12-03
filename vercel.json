@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!Tejas_CV\\.pdf|favicon\\.png|logo\\.png|tejas-profile\\.webp|bg-hero\\.jpg|bg-studio\\.jpg|bg-contact\\.jpg|robots\\.txt|sitemap\\.xml|assets/).*)",
       "destination": "/index.html"
     }
   ],

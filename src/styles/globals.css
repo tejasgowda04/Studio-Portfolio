@@ -3417,56 +3417,257 @@ footer a:hover {
   z-index: 1;
 }
 
-/* ===== Organic Silk Page Transition ===== */
-.silk-overlay {
+/* ===== CODE MORPH Page Transition ===== */
+.cmorph-overlay {
   position: fixed;
   inset: 0;
   z-index: 160;
   pointer-events: none;
   overflow: hidden;
+  background: rgba(14, 10, 7, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
-.silk-stage-full {
+.cmorph-reduced {
   position: absolute;
   inset: 0;
-  display: grid;
-  place-items: center;
+  background: #140e09;
 }
 
-.silk-svg-full {
+.cmorph-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(20px + env(safe-area-inset-top, 0px)) clamp(18px, 4vw, 48px)
+    calc(28px + env(safe-area-inset-bottom, 0px));
+  color: #f7f2ea;
+}
+
+.cmorph-grid {
   position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  filter: drop-shadow(0 28px 64px rgba(20, 14, 9, 0.42));
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(212, 161, 91, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(212, 161, 91, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  -webkit-mask-image: radial-gradient(85% 80% at 50% 50%, #000, transparent);
+  mask-image: radial-gradient(85% 80% at 50% 50%, #000, transparent);
 }
 
-.silk-crest {
+.cmorph-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #38bdf8 30%, #d4a15b 70%, transparent);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.45);
+  pointer-events: none;
+}
+
+.cmorph-hud {
   position: relative;
   z-index: 2;
-  text-align: center;
-  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: 500 11px var(--m);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #a89a85;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(247, 242, 234, 0.1);
 }
 
-.silk-crest small {
+.cmorph-badge {
+  color: #d4a15b;
+}
+
+.cmorph-stage {
+  position: relative;
+  z-index: 2;
+  margin: auto;
+  width: min(1040px, 100%);
+  display: grid;
+  gap: 20px;
+  align-items: center;
+}
+
+.cmorph-code {
+  border-radius: 20px;
+  background: rgba(24, 18, 13, 0.9);
+  border: 1px solid rgba(212, 161, 91, 0.28);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7);
+  padding: 16px 18px;
+}
+
+.cmorph-code-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(247, 242, 234, 0.08);
+}
+
+.cmorph-code-head i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff6b6b;
+}
+
+.cmorph-code-head i:nth-child(2) {
+  background: #ffd166;
+}
+
+.cmorph-code-head i:nth-child(3) {
+  background: #4ade80;
+}
+
+.cmorph-code-head span {
+  margin-left: auto;
+  font: 500 11px var(--m);
+  color: #a89a85;
+}
+
+.cmorph-lines {
+  display: grid;
+  gap: 8px;
+  font: 400 clamp(12px, 2.2vw, 14px) / 1.5 var(--m);
+}
+
+.cmorph-prompt span:first-child {
+  color: #d4a15b;
+  margin-right: 6px;
+}
+
+.cmorph-cur {
+  color: #38bdf8;
+  animation: blink-cur 0.7s steps(2) infinite;
+}
+
+.cm-kw {
+  color: #d4a15b;
+}
+
+.cm-var {
+  color: #f7f2ea;
+}
+
+.cm-op {
+  color: #a89a85;
+}
+
+.cm-str {
+  color: #4ade80;
+}
+
+.cm-tag {
+  color: #38bdf8;
+}
+
+.cm-prop {
+  color: #d4a15b;
+}
+
+.cm-fn {
+  color: #f1ddb8;
+}
+
+.cmorph-links {
+  display: none;
+  width: 100%;
+  height: 160px;
+}
+
+.cmorph-wireframe {
+  border-radius: 22px;
+  border: 1px dashed rgba(56, 189, 248, 0.42);
+  background: rgba(247, 242, 234, 0.03);
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.cm-wf-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed rgba(247, 242, 234, 0.14);
+}
+
+.cm-wf-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 161, 91, 0.6);
+}
+
+.cm-wf-bar {
+  height: 8px;
+  width: 90px;
+  border-radius: 99px;
+  background: rgba(247, 242, 234, 0.16);
+}
+
+.cm-wf-pill {
+  margin-left: auto;
+  width: 64px;
+  height: 20px;
+  border-radius: 99px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.cm-wf-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.cm-wf-box {
+  border-radius: 14px;
+  border: 1px solid rgba(212, 161, 91, 0.32);
+  background: rgba(212, 161, 91, 0.06);
+  padding: 12px 14px;
+}
+
+.cm-wf-box code {
   display: block;
   font: 500 11px var(--m);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: #a5622b;
+  color: #38bdf8;
   margin-bottom: 8px;
 }
 
-.silk-crest span {
-  display: block;
-  font: 400 clamp(42px, 10vw, 84px) / 1 var(--s);
-  letter-spacing: -0.02em;
+.cm-wf-lines {
+  display: grid;
+  gap: 6px;
 }
 
-.silk-reduced {
-  position: absolute;
-  inset: 0;
-  background: var(--bg);
+.cm-wf-lines span {
+  display: block;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(247, 242, 234, 0.14);
+}
+
+.cm-wf-lines span:last-child {
+  width: 68%;
+}
+
+@media (min-width: 820px) {
+  .cmorph-stage {
+    grid-template-columns: 1fr 110px 1.05fr;
+    gap: 10px;
+  }
+  .cmorph-links {
+    display: block;
+  }
 }
 
 /* ===== Selective Glassmorphism & Claymorphism ===== */

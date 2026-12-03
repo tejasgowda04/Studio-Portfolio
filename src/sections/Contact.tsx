@@ -164,7 +164,7 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
           <a className="cbtn g" href={emailHref}>
             Send an Email
           </a>
-          <a className="cbtn g" href={CONTACT_INFO.resumeUrl} download>
+          <a className="cbtn g" href={CONTACT_INFO.resumeUrl} download="Tejas_CV.pdf">
             <Download size={16} aria-hidden="true" />
             Download Résumé
           </a>
@@ -201,7 +201,7 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
 
           <a
             href={CONTACT_INFO.resumeUrl}
-            download
+            download="Tejas_CV.pdf"
             onPointerMove={handleCardMove}
           >
             <Download size={22} strokeWidth={1.6} aria-hidden="true" />

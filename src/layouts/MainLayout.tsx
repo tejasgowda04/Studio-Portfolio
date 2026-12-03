@@ -7,7 +7,7 @@ import { Footer } from '../components/Footer';
 import { ModeSwitcher } from '../components/ModeSwitcher';
 import { ProjectModal } from '../components/ProjectModal';
 import { IntroLoader } from '../components/IntroLoader';
-import { SilkTransition } from '../components/SilkTransition';
+import { CodeMorphTransition } from '../components/CodeMorphTransition';
 import { TechIconSprite } from '../components/TechIconSprite';
 import type { ProjectItem, ViewMode } from '../types';
 
@@ -44,7 +44,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
     <>
       <TechIconSprite />
       <IntroLoader mode={mode} onComplete={onLoaderComplete} />
-      <SilkTransition active={isTransitioning} targetMode={transitionTarget} />
+      <CodeMorphTransition active={isTransitioning} targetMode={transitionTarget} />
       <AmbientBackground />
       <div className="grain" aria-hidden="true" />
       <ScrollProgress />

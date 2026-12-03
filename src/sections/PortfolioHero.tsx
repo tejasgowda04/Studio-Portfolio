@@ -111,7 +111,11 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
             <a className="btn clay-soft" href="#contact">
               Let’s Work Together
             </a>
-            <a className="pf-resume-link" href={CONTACT_INFO.resumeUrl} download>
+            <a
+              className="pf-resume-link"
+              href={CONTACT_INFO.resumeUrl}
+              download="Tejas_CV.pdf"
+            >
               Résumé PDF <ArrowDown size={14} aria-hidden="true" />
             </a>
           </motion.div>

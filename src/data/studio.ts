@@ -78,7 +78,7 @@ export const CONTACT_INFO = {
   whatsappUrl: 'https://wa.me/917411222678',
   githubUrl: 'https://github.com/tejasgowda04',
   githubHandle: '@tejasgowda04',
-  resumeUrl: 'Tejas.pdf',
+  resumeUrl: '/Tejas_CV.pdf',
   location: 'Mandya, Karnataka',
   studioOptions: ['Business website', 'E-commerce', 'Web app', 'AI automation'],
   portfolioOptions: ['Full-time role', 'Internship', 'Freelance project'],
