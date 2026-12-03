@@ -16,10 +16,46 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
   const [istTime, setIstTime] = useState('--:--');
+  const [planeProgress, setPlaneProgress] = useState(() => (reducedMotion ? 1 : 0));
 
   useEffect(() => {
     setSelectedOptions([]);
   }, [mode]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setPlaneProgress(1);
+      return;
+    }
+
+    let rafId = 0;
+
+    const update = () => {
+      rafId = 0;
+      const el = sectionRef.current;
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const p = Math.max(
+        0,
+        Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.9))
+      );
+      setPlaneProgress(p);
+    };
+
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [reducedMotion]);
 
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat('en-GB', {
@@ -98,6 +134,28 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
       </div>
 
       <div className="w contact-inner">
+        <svg
+          id="pl"
+          viewBox="0 0 120 100"
+          aria-hidden="true"
+          style={{
+            transform: `translate3d(${((1 - planeProgress) * -90).toFixed(1)}px, ${(
+              (1 - planeProgress) *
+              90
+            ).toFixed(1)}px, 0)`,
+            opacity: Math.min(1, 0.15 + planeProgress),
+          }}
+        >
+          <defs>
+            <linearGradient id="pgl" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#D4A15B" />
+              <stop offset="1" stopColor="#6E3B1C" />
+            </linearGradient>
+          </defs>
+          <path d="M4 46L116 4 84 96 60 64z" fill="url(#pgl)" />
+          <path d="M116 4L60 64 56 90 40 58z" fill="#1B1511" opacity=".25" />
+        </svg>
+
         <motion.span
           className="av"
           initial={reducedMotion ? false : { opacity: 0, y: 16 }}
