@@ -69,8 +69,8 @@ export function App() {
       const reduced =
         typeof window !== 'undefined' &&
         window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const midpointMs = reduced ? 90 : 460;
-      const endMs = reduced ? 200 : 1000;
+      const midpointMs = reduced ? 90 : 540;
+      const endMs = reduced ? 200 : 1140;
 
       window.setTimeout(() => {
         setMode(nextMode);

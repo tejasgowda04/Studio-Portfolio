@@ -1,12 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import logoImg from '../assets/logo.png';
 import type { ViewMode } from '../types';
 
 interface NavbarProps {
   mode: ViewMode;
-  onModeChange: (mode: ViewMode) => void;
-  isTransitioning: boolean;
   menuOpen: boolean;
   onToggleMenu: () => void;
   ready: boolean;
@@ -14,8 +11,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   mode,
-  onModeChange,
-  isTransitioning,
   menuOpen,
   onToggleMenu,
   ready,
@@ -53,42 +48,9 @@ export const Navbar: React.FC<NavbarProps> = ({
       </nav>
 
       <div className="r">
-        <div
-          className="nav-toggle"
-          role="tablist"
-          aria-label="Switch experience"
-        >
-          {(['studio', 'portfolio'] as const).map((tab) => {
-            const active = mode === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                disabled={isTransitioning}
-                className={active ? 'active' : ''}
-                onClick={() => onModeChange(tab)}
-              >
-                {active && (
-                  <motion.span
-                    layoutId="nav-toggle-pill"
-                    className="nav-toggle-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                  />
-                )}
-                <span className="nav-toggle-label">
-                  {tab === 'studio' ? 'Studio' : 'Portfolio'}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        <a className="pill nav-cta" href="#contact">
+        <a className="pill" href="#contact">
           {mode === 'portfolio' ? 'Hire me' : 'Start a project'}
         </a>
-
         <button
           id="mb"
           type="button"

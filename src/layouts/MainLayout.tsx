@@ -4,6 +4,7 @@ import { ScrollProgress } from '../components/ScrollProgress';
 import { Navbar } from '../components/Navbar';
 import { MobileMenu } from '../components/MobileMenu';
 import { Footer } from '../components/Footer';
+import { ModeSwitcher } from '../components/ModeSwitcher';
 import { ProjectModal } from '../components/ProjectModal';
 import { IntroLoader } from '../components/IntroLoader';
 import { SilkTransition } from '../components/SilkTransition';
@@ -50,8 +51,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 
       <Navbar
         mode={mode}
-        onModeChange={onModeChange}
-        isTransitioning={isTransitioning}
         menuOpen={menuOpen}
         onToggleMenu={onToggleMenu}
         ready={ready}
@@ -64,6 +63,12 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
       <Footer mode={mode} />
 
       <ProjectModal project={selectedProject} onClose={onCloseModal} />
+
+      <ModeSwitcher
+        mode={mode}
+        onChange={onModeChange}
+        disabled={isTransitioning}
+      />
     </>
   );
 };

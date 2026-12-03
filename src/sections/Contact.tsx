@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { Code2, Download, Mail, MessageCircle } from 'lucide-react';
 import { CONTACT_INFO } from '../data/studio';
-import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { ViewMode } from '../types';
 
@@ -10,41 +9,18 @@ interface ContactProps {
   mode: ViewMode;
 }
 
-const STUDIO_HEADING = [
-  { text: 'Let’s', em: false },
-  { text: 'build', em: false },
-  { text: 'what', em: false },
-  { text: 'your', em: false },
-  { text: 'business', em: false },
-  { text: 'is', em: false },
-  { text: 'missing.', em: true },
-];
-
-const PORTFOLIO_HEADING = [
-  { text: 'Looking', em: false },
-  { text: 'for', em: false },
-  { text: 'a', em: false },
-  { text: 'developer?', em: false },
-  { text: 'Let’s', em: true },
-  { text: 'talk.', em: true },
-];
-
 export const Contact: React.FC<ContactProps> = ({ mode }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
-  const { isIntersecting } = useIntersectionObserver(sectionRef, { threshold: 0.12, once: true });
 
   const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
   const [copied, setCopied] = useState(false);
-  const [planeProgress, setPlaneProgress] = useState(0);
   const [istTime, setIstTime] = useState('--:--');
 
-  // Reset selected chips when switching between Studio and Portfolio mode
   useEffect(() => {
     setSelectedOptions([]);
   }, [mode]);
 
-  // Live Mandya IST time clock
   useEffect(() => {
     const formatter = new Intl.DateTimeFormat('en-GB', {
       hour: '2-digit',
@@ -56,42 +32,6 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
     const timer = window.setInterval(update, 30000);
     return () => window.clearInterval(timer);
   }, []);
-
-  // Scroll-driven paper plane entrance
-  useEffect(() => {
-    if (reducedMotion) {
-      setPlaneProgress(1);
-      return;
-    }
-
-    let rafId = 0;
-
-    const update = () => {
-      rafId = 0;
-      const el = sectionRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const p = Math.max(
-        0,
-        Math.min(1, (window.innerHeight - rect.top) / (window.innerHeight * 0.9))
-      );
-      setPlaneProgress(p);
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-    };
-  }, [reducedMotion]);
 
   const toggleOption = (option: string) => {
     setSelectedOptions((prev) =>
@@ -138,18 +78,11 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
-  const headingWords = mode === 'portfolio' ? PORTFOLIO_HEADING : STUDIO_HEADING;
   const options =
     mode === 'portfolio' ? CONTACT_INFO.portfolioOptions : CONTACT_INFO.studioOptions;
 
-  const isRevealed = isIntersecting || reducedMotion;
-
   return (
-    <section
-      ref={sectionRef}
-      className={`contact ${isRevealed ? 'on' : ''}`}
-      id="contact"
-    >
+    <section ref={sectionRef} className="contact on" id="contact">
       <div className="cbg" aria-hidden="true">
         <i className="ca" />
         <i className="cb" />
@@ -164,82 +97,38 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
         </div>
       </div>
 
-      <div className="w">
-        <svg
-          id="pl"
-          viewBox="0 0 120 100"
-          aria-hidden="true"
-          style={{
-            transform: `translate(${((1 - planeProgress) * -90).toFixed(1)}px, ${(
-              (1 - planeProgress) *
-              90
-            ).toFixed(1)}px)`,
-            opacity: Math.min(1, 0.15 + planeProgress),
-          }}
-        >
-          <defs>
-            <linearGradient id="pgl" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#D4A15B" />
-              <stop offset="1" stopColor="#6E3B1C" />
-            </linearGradient>
-          </defs>
-          <path d="M4 46L116 4 84 96 60 64z" fill="url(#pgl)" />
-          <path d="M116 4L60 64 56 90 40 58z" fill="#1B1511" opacity=".25" />
-        </svg>
-
+      <div className="w contact-inner">
         <motion.span
           className="av"
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.6 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.55 }}
         >
           <i />
           {mode === 'portfolio' ? 'Open to opportunities' : 'Open for new projects'}
         </motion.span>
 
-        <h2
-          aria-label={
-            mode === 'portfolio'
-              ? 'Looking for a developer? Let’s talk.'
-              : 'Let’s build what your business is missing.'
-          }
+        <motion.h2
+          className="contact-heading"
+          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.7, ease: [0.2, 0.9, 0.2, 1] }}
         >
-          {headingWords.map((word, idx) => {
-            const inner = (
-              <span className="wm" key={`${word.text}-${idx}`}>
-                <motion.span
-                  initial={reducedMotion ? false : { y: '112%' }}
-                  whileInView={{ y: '0%' }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.85,
-                    delay: idx * 0.06,
-                    ease: [0.2, 0.9, 0.2, 1],
-                  }}
-                >
-                  {word.text}
-                </motion.span>
-              </span>
-            );
-            return (
-              <React.Fragment key={`${word.text}-${idx}`}>
-                {word.em ? <em>{inner}</em> : inner}{' '}
-              </React.Fragment>
-            );
-          })}
-        </h2>
+          Let’s Build Something <em>Exceptional.</em>
+        </motion.h2>
 
         <motion.p
           className="csub"
-          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.65, delay: 0.1 }}
+          viewport={{ once: true, amount: 0.08 }}
+          transition={{ duration: 0.65, delay: 0.08 }}
         >
           {mode === 'portfolio'
-            ? 'Open to full stack developer roles and freelance work. Send a message or grab my résumé.'
-            : 'Tell me what you need. I’ll reply with a clear plan and a quote.'}
+            ? 'Open to full-time full stack developer roles, internships, and freelance builds. Send a message or download my résumé.'
+            : 'Tell me what you need. I’ll reply with a clear plan, timeline, and quote.'}
         </motion.p>
 
         <div className="cf">
@@ -270,10 +159,14 @@ export const Contact: React.FC<ContactProps> = ({ mode }) => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Start on WhatsApp <b aria-hidden="true">→</b>
+            Start a Conversation on WhatsApp <b aria-hidden="true">→</b>
           </a>
           <a className="cbtn g" href={emailHref}>
-            Send an email
+            Send an Email
+          </a>
+          <a className="cbtn g" href={CONTACT_INFO.resumeUrl} download>
+            <Download size={16} aria-hidden="true" />
+            Download Résumé
           </a>
         </div>
 
