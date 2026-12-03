@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Sparkles } from 'lucide-react';
 import logoImg from '../assets/logo.png';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useScrollLock } from '../hooks/useScrollLock';
 import type { ViewMode } from '../types';
 
 interface IntroLoaderProps {
@@ -30,6 +31,8 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ mode, onComplete }) =>
   const [progress, setProgress] = useState(0);
   const [quoteIdx, setQuoteIdx] = useState(0);
 
+  useScrollLock(visible);
+
   const dismiss = useCallback(() => {
     setVisible(false);
     onComplete();
@@ -40,9 +43,6 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ mode, onComplete }) =>
       onComplete();
       return;
     }
-
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const duration = 1350;
     const start = performance.now();
@@ -76,7 +76,6 @@ export const IntroLoader: React.FC<IntroLoaderProps> = ({ mode, onComplete }) =>
     window.addEventListener('keydown', onKeyDown);
 
     return () => {
-      document.body.style.overflow = prevOverflow;
       if (rafId) window.cancelAnimationFrame(rafId);
       if (doneTimeout) window.clearTimeout(doneTimeout);
       window.clearInterval(quoteTimer);

@@ -6,6 +6,7 @@ import { ProjectMockup } from './ProjectMockup';
 import { TechBadge } from './TechBadge';
 import { CONTACT_INFO } from '../data/studio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { useScrollLock } from '../hooks/useScrollLock';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -19,11 +20,11 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
   const [dragY, setDragY] = useState(0);
   const dragStartRef = useRef<number | null>(null);
 
+  useScrollLock(Boolean(project));
+
   useEffect(() => {
     if (!project) return;
     previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
 
     const focusTimer = window.setTimeout(() => {
       sheetRef.current?.focus();
@@ -36,7 +37,6 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
     return () => {
       window.clearTimeout(focusTimer);
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
       setDragY(0);
       previousFocusRef.current?.focus?.();

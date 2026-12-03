@@ -1,16 +1,18 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
-import { ArrowDown, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HeroScene3D } from '../components/HeroScene3D';
 import { AnimatedCounter } from '../components/AnimatedCounter';
-import { CONTACT_INFO, MARQUEE_ITEMS } from '../data/studio';
+import { PortfolioHero } from './PortfolioHero';
+import { MARQUEE_ITEMS } from '../data/studio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useDeviceCapability } from '../hooks/useDeviceCapability';
-import type { ViewMode } from '../types';
+import type { ProjectItem, ViewMode } from '../types';
 
 interface HeroProps {
   mode: ViewMode;
   ready: boolean;
+  onSelectProject?: (project: ProjectItem) => void;
 }
 
 const STUDIO_WORDS = [
@@ -24,21 +26,6 @@ const STUDIO_WORDS = [
   { text: 'have', em: true },
   { text: 'one', em: true },
   { text: 'yet.', em: true },
-];
-
-const PORTFOLIO_WORDS = [
-  { text: 'I', em: false },
-  { text: 'build', em: false },
-  { text: 'web', em: false },
-  { text: 'apps', em: false },
-  { text: 'end', em: false },
-  { text: 'to', em: false },
-  { text: 'end,', em: false },
-  { text: 'from', em: true },
-  { text: 'first', em: true },
-  { text: 'call', em: true },
-  { text: 'to', em: true },
-  { text: 'launch.', em: true },
 ];
 
 function useMagneticButton(enabled: boolean) {
@@ -55,7 +42,7 @@ function useMagneticButton(enabled: boolean) {
   return { onMouseMove, onMouseLeave };
 }
 
-export const Hero: React.FC<HeroProps> = ({ mode, ready }) => {
+export const Hero: React.FC<HeroProps> = ({ mode, ready, onSelectProject }) => {
   const heroRef = useRef<HTMLElement>(null);
   const reducedMotion = useReducedMotion();
   const { isFinePointer, isLowPower } = useDeviceCapability();
@@ -71,129 +58,7 @@ export const Hero: React.FC<HeroProps> = ({ mode, ready }) => {
   };
 
   if (mode === 'portfolio') {
-    return (
-      <section className="hero hero-bg" id="pfh" ref={heroRef}>
-        <div className="w hg">
-          <div>
-            <motion.span
-              className="eye"
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.65, ease: [0.2, 0.9, 0.2, 1] }}
-            >
-              Portfolio · Full stack developer
-            </motion.span>
-
-            <h1 aria-label="I build web apps end to end, from first call to launch.">
-              {PORTFOLIO_WORDS.map((word, idx) => {
-                const inner = (
-                  <span className="wd" key={`${word.text}-${idx}`}>
-                    <motion.span
-                      initial={reducedMotion ? false : { y: '112%' }}
-                      animate={ready ? { y: '0%' } : undefined}
-                      transition={{
-                        duration: 0.85,
-                        delay: idx * 0.055,
-                        ease: [0.2, 0.9, 0.2, 1],
-                      }}
-                    >
-                      {word.text}
-                    </motion.span>
-                  </span>
-                );
-                return (
-                  <React.Fragment key={`${word.text}-${idx}`}>
-                    {word.em ? <em>{inner}</em> : inner}{' '}
-                  </React.Fragment>
-                );
-              })}
-            </h1>
-
-            <motion.p
-              className="lead"
-              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-              animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.75, delay: 0.3, ease: [0.2, 0.9, 0.2, 1] }}
-            >
-              Full stack developer from Mandya, Karnataka. BCA graduate (2026, CGPA 8.19) with 20+
-              client projects delivered and a Python Full Stack internship. I work across React,
-              Django and Node, and handle requirements, build, deployment and handover myself.
-            </motion.p>
-
-            <motion.div
-              className="cta"
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={ready ? { opacity: 1, y: 0 } : undefined}
-              transition={{ duration: 0.75, delay: 0.42, ease: [0.2, 0.9, 0.2, 1] }}
-            >
-              <a className="btn p" href={CONTACT_INFO.resumeUrl} download {...mag}>
-                Download résumé <ArrowDown size={16} aria-hidden="true" />
-              </a>
-              <a className="btn" href="#contact" {...mag}>
-                Get in touch
-              </a>
-            </motion.div>
-          </div>
-
-          <motion.div
-            className="pf-portrait"
-            initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
-            animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.2, 0.9, 0.2, 1] }}
-          >
-            <div className="pf-portrait-frame">
-              <img
-                src="/tejas-profile.webp"
-                alt="Tejas G — Full Stack Developer"
-                width={420}
-                height={336}
-                loading="eager"
-              />
-              <div className="pf-portrait-cap">
-                <b>Tejas G</b>
-                <span>Mandya, Karnataka · BCA ’26</span>
-              </div>
-            </div>
-          </motion.div>
-
-          <div className="stats">
-            <motion.div
-              className="card"
-              onPointerMove={handleCardMove}
-              initial={reducedMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: [0.34, 1.56, 0.64, 1] }}
-            >
-              <b>20+</b>
-              <span>Clients served</span>
-            </motion.div>
-            <motion.div
-              className="card"
-              onPointerMove={handleCardMove}
-              initial={reducedMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: 0.08, ease: [0.34, 1.56, 0.64, 1] }}
-            >
-              <b>8.19</b>
-              <span>BCA CGPA</span>
-            </motion.div>
-            <motion.div
-              className="card"
-              onPointerMove={handleCardMove}
-              initial={reducedMotion ? false : { opacity: 0, y: 28, scale: 0.95 }}
-              whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, delay: 0.16, ease: [0.34, 1.56, 0.64, 1] }}
-            >
-              <b>6</b>
-              <span>Certifications</span>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-    );
+    return <PortfolioHero ready={ready} onSelectProject={onSelectProject} />;
   }
 
   return (

@@ -4,15 +4,17 @@ import { ScrollProgress } from '../components/ScrollProgress';
 import { Navbar } from '../components/Navbar';
 import { MobileMenu } from '../components/MobileMenu';
 import { Footer } from '../components/Footer';
-import { ModeSwitcher } from '../components/ModeSwitcher';
 import { ProjectModal } from '../components/ProjectModal';
 import { IntroLoader } from '../components/IntroLoader';
+import { SilkTransition } from '../components/SilkTransition';
 import { TechIconSprite } from '../components/TechIconSprite';
 import type { ProjectItem, ViewMode } from '../types';
 
 interface MainLayoutProps {
   mode: ViewMode;
   onModeChange: (mode: ViewMode) => void;
+  isTransitioning: boolean;
+  transitionTarget: ViewMode;
   menuOpen: boolean;
   onToggleMenu: () => void;
   onCloseMenu: () => void;
@@ -26,6 +28,8 @@ interface MainLayoutProps {
 export const MainLayout: React.FC<MainLayoutProps> = ({
   mode,
   onModeChange,
+  isTransitioning,
+  transitionTarget,
   menuOpen,
   onToggleMenu,
   onCloseMenu,
@@ -39,12 +43,15 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
     <>
       <TechIconSprite />
       <IntroLoader mode={mode} onComplete={onLoaderComplete} />
+      <SilkTransition active={isTransitioning} targetMode={transitionTarget} />
       <AmbientBackground />
       <div className="grain" aria-hidden="true" />
       <ScrollProgress />
 
       <Navbar
         mode={mode}
+        onModeChange={onModeChange}
+        isTransitioning={isTransitioning}
         menuOpen={menuOpen}
         onToggleMenu={onToggleMenu}
         ready={ready}
@@ -57,8 +64,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
       <Footer mode={mode} />
 
       <ProjectModal project={selectedProject} onClose={onCloseModal} />
-
-      <ModeSwitcher mode={mode} onChange={onModeChange} />
     </>
   );
 };

@@ -48,7 +48,8 @@ export function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [ready, setReady] = useState(false);
-  const [switching, setSwitching] = useState(false);
+  const [isTransitioning, setIsTransitioning] = useState(false);
+  const [transitionTarget, setTransitionTarget] = useState<ViewMode>(mode);
   const [notFound, setNotFound] = useState(isUnknownPath);
 
   useEffect(() => {
@@ -60,12 +61,20 @@ export function App() {
 
   const handleModeChange = useCallback(
     (nextMode: ViewMode) => {
-      if (nextMode === mode || switching) return;
-      setSwitching(true);
+      if (nextMode === mode || isTransitioning) return;
+      setTransitionTarget(nextMode);
+      setIsTransitioning(true);
       setMenuOpen(false);
+
+      const reduced =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const midpointMs = reduced ? 90 : 460;
+      const endMs = reduced ? 200 : 1000;
+
       window.setTimeout(() => {
         setMode(nextMode);
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
         try {
           window.history.replaceState(
             null,
@@ -77,10 +86,13 @@ export function App() {
         } catch {
           // Ignore history API errors
         }
-        setSwitching(false);
-      }, 180);
+      }, midpointMs);
+
+      window.setTimeout(() => {
+        setIsTransitioning(false);
+      }, endMs);
     },
-    [mode, switching]
+    [mode, isTransitioning]
   );
 
   const handleLoaderComplete = useCallback(() => {
@@ -97,54 +109,53 @@ export function App() {
   }, []);
 
   return (
-    <div
-      style={{
-        opacity: switching ? 0 : 1,
-        transition: 'opacity 0.2s ease',
-      }}
+    <MainLayout
+      mode={mode}
+      onModeChange={handleModeChange}
+      isTransitioning={isTransitioning}
+      transitionTarget={transitionTarget}
+      menuOpen={menuOpen}
+      onToggleMenu={() => setMenuOpen((o) => !o)}
+      onCloseMenu={() => setMenuOpen(false)}
+      selectedProject={selectedProject}
+      onCloseModal={() => setSelectedProject(null)}
+      ready={ready}
+      onLoaderComplete={handleLoaderComplete}
     >
-      <MainLayout
-        mode={mode}
-        onModeChange={handleModeChange}
-        menuOpen={menuOpen}
-        onToggleMenu={() => setMenuOpen((o) => !o)}
-        onCloseMenu={() => setMenuOpen(false)}
-        selectedProject={selectedProject}
-        onCloseModal={() => setSelectedProject(null)}
-        ready={ready}
-        onLoaderComplete={handleLoaderComplete}
-      >
-        {notFound ? (
-          <NotFound onGoHome={handleGoHome} />
-        ) : mode === 'portfolio' ? (
-          <>
-            <Hero mode="portfolio" ready={ready} />
-            <Suspense fallback={null}>
-              <Experience />
-              <Skills />
-            </Suspense>
-            <Portfolio onSelectProject={setSelectedProject} />
-            <Suspense fallback={null}>
-              <Certificates />
-              <Contact mode="portfolio" />
-            </Suspense>
-          </>
-        ) : (
-          <>
-            <Hero mode="studio" ready={ready} />
-            <About />
-            <Services />
-            <Portfolio onSelectProject={setSelectedProject} />
-            <Suspense fallback={null}>
-              <Certificates />
-              <Process />
-              <Profile />
-              <Contact mode="studio" />
-            </Suspense>
-          </>
-        )}
-      </MainLayout>
-    </div>
+      {notFound ? (
+        <NotFound onGoHome={handleGoHome} />
+      ) : mode === 'portfolio' ? (
+        <>
+          <Hero
+            mode="portfolio"
+            ready={ready}
+            onSelectProject={setSelectedProject}
+          />
+          <Suspense fallback={null}>
+            <Experience />
+            <Skills />
+          </Suspense>
+          <Portfolio onSelectProject={setSelectedProject} />
+          <Suspense fallback={null}>
+            <Certificates />
+            <Contact mode="portfolio" />
+          </Suspense>
+        </>
+      ) : (
+        <>
+          <Hero mode="studio" ready={ready} />
+          <About />
+          <Services />
+          <Portfolio onSelectProject={setSelectedProject} />
+          <Suspense fallback={null}>
+            <Certificates />
+            <Process />
+            <Profile />
+            <Contact mode="studio" />
+          </Suspense>
+        </>
+      )}
+    </MainLayout>
   );
 }
 
