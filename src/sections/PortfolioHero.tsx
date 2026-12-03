@@ -40,8 +40,8 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-y * 6).toFixed(2)),
-      ry: Number((x * 8).toFixed(2)),
+      rx: Number((-y * 4.5).toFixed(2)),
+      ry: Number((x * 6).toFixed(2)),
     });
   };
 
@@ -52,8 +52,8 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
   return (
     <section className="hero hero-bg pf-hero" id="pfh">
       <div className="w pf-grid">
-        {/* Left column */}
-        <div className="pf-left">
+        {/* Intro copy */}
+        <div className="pf-intro">
           <motion.span
             className="eye"
             initial={reducedMotion ? false : { opacity: 0, y: 18 }}
@@ -98,58 +98,17 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
             client projects delivered across React, Django, and Node.js — from UI design and
             backend architecture to deployment.
           </motion.p>
-
-          <motion.div
-            className="cta"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.7, delay: 0.38, ease: [0.2, 0.9, 0.2, 1] }}
-          >
-            <a className="btn p clay-btn" href="#work">
-              Explore Projects <ArrowRight size={16} aria-hidden="true" />
-            </a>
-            <a className="btn clay-soft" href="#contact">
-              Let’s Work Together
-            </a>
-            <a
-              className="pf-resume-link"
-              href={CONTACT_INFO.resumeUrl}
-              download="Tejas_CV.pdf"
-            >
-              Résumé PDF <ArrowDown size={14} aria-hidden="true" />
-            </a>
-          </motion.div>
-
-          <motion.div
-            className="pf-meta-strip"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.7, delay: 0.48, ease: [0.2, 0.9, 0.2, 1] }}
-          >
-            <div className="pf-kpi">
-              <b>20+</b>
-              <span>Client projects</span>
-            </div>
-            <div className="pf-kpi">
-              <b>8.19</b>
-              <span>BCA CGPA</span>
-            </div>
-            <div className="pf-kpi">
-              <b>6</b>
-              <span>Certifications</span>
-            </div>
-          </motion.div>
         </div>
 
-        {/* Right column: Personal photo + creative coding panels */}
+        {/* Right visual showcase (stacked cleanly on mobile, right column on desktop) */}
         <motion.div
           ref={stageRef}
           className="pf-stage"
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
-          initial={reducedMotion ? false : { opacity: 0, y: 26 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 24 }}
           animate={ready ? { opacity: 1, y: 0 } : undefined}
-          transition={{ duration: 0.85, delay: 0.2, ease: [0.2, 0.9, 0.2, 1] }}
+          transition={{ duration: 0.8, delay: 0.18, ease: [0.2, 0.9, 0.2, 1] }}
         >
           <div
             className="pf-stage-inner"
@@ -160,35 +119,36 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
             <div className="pf-dev-grid" aria-hidden="true" />
             <div className="pf-glow" aria-hidden="true" />
 
-            {/* Floating status pill (claymorphic) */}
-            <div className="pf-status-pill clay-soft">
-              <i className="dot" aria-hidden="true" />
-              <span>Available for opportunities</span>
-            </div>
-
-            {/* Floating terminal window (glassmorphism) */}
-            <div className="pf-terminal glass-panel" aria-hidden="true">
-              <div className="pf-panel-dots">
-                <i />
-                <i />
-                <i />
-                <span>
-                  <Terminal size={11} /> zsh
-                </span>
+            {/* Top utility row: Terminal + Status pill (never overlaps portrait) */}
+            <div className="pf-top-bar">
+              <div className="pf-terminal glass-panel" aria-hidden="true">
+                <div className="pf-panel-dots">
+                  <i />
+                  <i />
+                  <i />
+                  <span>
+                    <Terminal size={11} /> zsh
+                  </span>
+                </div>
+                <code>
+                  <span className="pf-prompt">&gt;</span> building digital experiences
+                  <span className="pf-cursor">_</span>
+                </code>
               </div>
-              <code>
-                <span className="pf-prompt">&gt;</span> building digital experiences
-                <span className="pf-cursor">_</span>
-              </code>
+
+              <div className="pf-status-pill clay-soft">
+                <i className="dot" aria-hidden="true" />
+                <span>Available for opportunities</span>
+              </div>
             </div>
 
-            {/* Central focal portrait frame */}
+            {/* Central focal portrait frame with unobstructed label strip */}
             <div className="pf-portrait-card">
               <img
                 src="/tejas-profile.webp"
                 alt="Tejas G — Full Stack Developer"
                 width={440}
-                height={520}
+                height={480}
                 loading="eager"
               />
               <div className="pf-portrait-badge">
@@ -197,53 +157,97 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
               </div>
             </div>
 
-            {/* Floating code-editor panel (glassmorphism) */}
-            <div className="pf-code-card glass-panel" aria-hidden="true">
-              <div className="pf-panel-dots">
-                <i />
-                <i />
-                <i />
-                <span>developer.ts</span>
+            {/* Bottom deck: Code editor panel + Featured project card (side-by-side on desktop, stacked on mobile) */}
+            <div className="pf-bottom-deck">
+              <div className="pf-code-card glass-panel" aria-hidden="true">
+                <div className="pf-panel-dots">
+                  <i />
+                  <i />
+                  <i />
+                  <span>developer.ts</span>
+                </div>
+                <pre>
+                  <code>
+                    <span className="tok-k">const</span>{' '}
+                    <span className="tok-v">developer</span> ={' '}
+                    <span className="tok-s">&quot;Tejas G&quot;</span>;{'\n'}
+                    <span className="tok-k">const</span>{' '}
+                    <span className="tok-v">focus</span> = [
+                    <span className="tok-s">&quot;Frontend&quot;</span>,{' '}
+                    <span className="tok-s">&quot;Backend&quot;</span>,{' '}
+                    <span className="tok-s">&quot;UI/UX&quot;</span>];
+                  </code>
+                </pre>
               </div>
-              <pre>
-                <code>
-                  <span className="tok-k">const</span>{' '}
-                  <span className="tok-v">developer</span> ={' '}
-                  <span className="tok-s">&quot;Tejas G&quot;</span>;{'\n'}
-                  <span className="tok-k">const</span>{' '}
-                  <span className="tok-v">focus</span> = [
-                  <span className="tok-s">&quot;Frontend&quot;</span>,{' '}
-                  <span className="tok-s">&quot;Backend&quot;</span>,{' '}
-                  <span className="tok-s">&quot;UI/UX&quot;</span>];
-                </code>
-              </pre>
+
+              <button
+                type="button"
+                className="pf-mini-preview glass-panel"
+                onClick={() => onSelectProject?.(featuredProject)}
+                aria-label={`Inspect ${featuredProject.name}`}
+              >
+                <div
+                  className="pf-mini-swatch"
+                  style={{ background: featuredProject.gradient }}
+                />
+                <div className="pf-mini-info">
+                  <small>Featured build</small>
+                  <b>{featuredProject.name}</b>
+                </div>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </button>
             </div>
 
-            {/* Floating real project preview card */}
-            <button
-              type="button"
-              className="pf-mini-preview glass-panel"
-              onClick={() => onSelectProject?.(featuredProject)}
-              aria-label={`Inspect ${featuredProject.name}`}
-            >
-              <div
-                className="pf-mini-swatch"
-                style={{ background: featuredProject.gradient }}
-              />
-              <div className="pf-mini-info">
-                <small>Featured build</small>
-                <b>{featuredProject.name}</b>
-              </div>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </button>
-
-            {/* Floating tech badges */}
+            {/* Technology badges */}
             <div className="pf-tech-orbit">
               <TechBadge label="React" />
               <TechBadge label="TypeScript" />
               <TechBadge label="Python" />
               <TechBadge label="Django" />
             </div>
+          </div>
+        </motion.div>
+
+        {/* CTA buttons */}
+        <motion.div
+          className="cta pf-actions"
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.7, delay: 0.34, ease: [0.2, 0.9, 0.2, 1] }}
+        >
+          <a className="btn p clay-btn" href="#work">
+            Explore Projects <ArrowRight size={16} aria-hidden="true" />
+          </a>
+          <a className="btn clay-soft" href="#contact">
+            Let’s Work Together
+          </a>
+          <a
+            className="pf-resume-link"
+            href={CONTACT_INFO.resumeUrl}
+            download="Tejas_CV.pdf"
+          >
+            Résumé PDF <ArrowDown size={14} aria-hidden="true" />
+          </a>
+        </motion.div>
+
+        {/* Verified project & experience statistics */}
+        <motion.div
+          className="pf-meta-strip"
+          initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+          animate={ready ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.7, delay: 0.42, ease: [0.2, 0.9, 0.2, 1] }}
+        >
+          <div className="pf-kpi">
+            <b>20+</b>
+            <span>Client projects</span>
+          </div>
+          <div className="pf-kpi">
+            <b>8.19</b>
+            <span>BCA CGPA</span>
+          </div>
+          <div className="pf-kpi">
+            <b>6</b>
+            <span>Certifications</span>
           </div>
         </motion.div>
       </div>
