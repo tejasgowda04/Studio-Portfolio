@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import { CORE_SKILLS, EDUCATION, STACK_LAYERS } from '../data/skills';
 import { SectionHeading } from '../components/SectionHeading';
-import { TechIcon, TechIconSprite } from '../components/TechIconSprite';
+import { TechIcon } from '../components/TechIconSprite';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export const Skills: React.FC = () => {
@@ -45,7 +45,6 @@ export const Skills: React.FC = () => {
 
   return (
     <section id="skills">
-      <TechIconSprite />
       <div className="w">
         <SectionHeading
           eyebrow="Skills"

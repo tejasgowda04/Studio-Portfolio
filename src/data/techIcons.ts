@@ -1,0 +1,40 @@
+export interface TechIconMeta {
+  iconId: string;
+  color: string;
+}
+
+export const TECH_ICON_MAP: Record<string, TechIconMeta> = {
+  HTML5: { iconId: 'ic-html-5', color: '#E34F26' },
+  CSS3: { iconId: 'ic-css-3', color: '#1572B6' },
+  JavaScript: { iconId: 'ic-javascript', color: '#F7DF1E' },
+  TypeScript: { iconId: 'ic-typescript-icon', color: '#3178C6' },
+  Python: { iconId: 'ic-python', color: '#3776AB' },
+  React: { iconId: 'ic-react', color: '#149ECA' },
+  'React.js': { iconId: 'ic-react', color: '#149ECA' },
+  'React Router': { iconId: 'ic-react', color: '#149ECA' },
+  'Tailwind CSS': { iconId: 'ic-tailwindcss-icon', color: '#0EA5E9' },
+  Vite: { iconId: 'ic-vitejs', color: '#7C5CF0' },
+  'Node.js': { iconId: 'ic-nodejs-icon', color: '#5FA04E' },
+  'Express.js': { iconId: 'ic-express', color: '#3b3b3b' },
+  Django: { iconId: 'ic-django-icon', color: '#0C4B33' },
+  Flask: { iconId: 'ic-flask', color: '#3b3b3b' },
+  FastAPI: { iconId: 'ic-fastapi-icon', color: '#009688' },
+  'REST APIs': { iconId: 'ic-rest', color: '#C2562B' },
+  PostgreSQL: { iconId: 'ic-postgresql', color: '#336791' },
+  Firebase: { iconId: 'ic-firebase', color: '#FFB300' },
+  Supabase: { iconId: 'ic-supabase-icon', color: '#2FB67C' },
+  SQLite: { iconId: 'ic-sqlite', color: '#0F80CC' },
+  Cypress: { iconId: 'ic-cypress-icon', color: '#1b1f2a' },
+  Postman: { iconId: 'ic-postman-icon', color: '#FF6C37' },
+  Git: { iconId: 'ic-git-icon', color: '#F05032' },
+  GitHub: { iconId: 'ic-github-icon', color: '#181717' },
+  'VS Code': { iconId: 'ic-visual-studio-code', color: '#007ACC' },
+  'Prompt engineering': { iconId: 'ic-prompt', color: '#A5622B' },
+  ChatGPT: { iconId: 'ic-openai-icon', color: '#10A37F' },
+  Claude: { iconId: 'ic-claude-icon', color: '#D97757' },
+  Gemini: { iconId: 'ic-google-gemini', color: '#4285F4' },
+  Cursor: { iconId: 'ic-cursor', color: '#111111' },
+  'GitHub Copilot': { iconId: 'ic-github-copilot', color: '#6e40c9' },
+  'Responsive design': { iconId: 'ic-responsive', color: '#1c1814' },
+  Responsive: { iconId: 'ic-responsive', color: '#1c1814' },
+};

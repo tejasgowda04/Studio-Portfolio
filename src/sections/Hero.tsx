@@ -72,65 +72,88 @@ export const Hero: React.FC<HeroProps> = ({ mode, ready }) => {
 
   if (mode === 'portfolio') {
     return (
-      <section className="hero" id="pfh" ref={heroRef}>
-        <div className="w">
-          <motion.span
-            className="eye"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.65, ease: [0.2, 0.9, 0.2, 1] }}
-          >
-            Portfolio · Full stack developer
-          </motion.span>
+      <section className="hero hero-bg" id="pfh" ref={heroRef}>
+        <div className="w hg">
+          <div>
+            <motion.span
+              className="eye"
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={ready ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.65, ease: [0.2, 0.9, 0.2, 1] }}
+            >
+              Portfolio · Full stack developer
+            </motion.span>
 
-          <h1 aria-label="I build web apps end to end, from first call to launch.">
-            {PORTFOLIO_WORDS.map((word, idx) => {
-              const inner = (
-                <span className="wd" key={`${word.text}-${idx}`}>
-                  <motion.span
-                    initial={reducedMotion ? false : { y: '112%' }}
-                    animate={ready ? { y: '0%' } : undefined}
-                    transition={{
-                      duration: 0.85,
-                      delay: idx * 0.055,
-                      ease: [0.2, 0.9, 0.2, 1],
-                    }}
-                  >
-                    {word.text}
-                  </motion.span>
-                </span>
-              );
-              return (
-                <React.Fragment key={`${word.text}-${idx}`}>
-                  {word.em ? <em>{inner}</em> : inner}{' '}
-                </React.Fragment>
-              );
-            })}
-          </h1>
+            <h1 aria-label="I build web apps end to end, from first call to launch.">
+              {PORTFOLIO_WORDS.map((word, idx) => {
+                const inner = (
+                  <span className="wd" key={`${word.text}-${idx}`}>
+                    <motion.span
+                      initial={reducedMotion ? false : { y: '112%' }}
+                      animate={ready ? { y: '0%' } : undefined}
+                      transition={{
+                        duration: 0.85,
+                        delay: idx * 0.055,
+                        ease: [0.2, 0.9, 0.2, 1],
+                      }}
+                    >
+                      {word.text}
+                    </motion.span>
+                  </span>
+                );
+                return (
+                  <React.Fragment key={`${word.text}-${idx}`}>
+                    {word.em ? <em>{inner}</em> : inner}{' '}
+                  </React.Fragment>
+                );
+              })}
+            </h1>
 
-          <motion.p
-            className="lead"
-            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.75, delay: 0.3, ease: [0.2, 0.9, 0.2, 1] }}
-          >
-            Full stack developer from Mandya, Karnataka. BCA graduate (2026, CGPA 8.19) with 20+
-            client projects delivered and a Python Full Stack internship. I work across React,
-            Django and Node, and handle requirements, build, deployment and handover myself.
-          </motion.p>
+            <motion.p
+              className="lead"
+              initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+              animate={ready ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.75, delay: 0.3, ease: [0.2, 0.9, 0.2, 1] }}
+            >
+              Full stack developer from Mandya, Karnataka. BCA graduate (2026, CGPA 8.19) with 20+
+              client projects delivered and a Python Full Stack internship. I work across React,
+              Django and Node, and handle requirements, build, deployment and handover myself.
+            </motion.p>
+
+            <motion.div
+              className="cta"
+              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={ready ? { opacity: 1, y: 0 } : undefined}
+              transition={{ duration: 0.75, delay: 0.42, ease: [0.2, 0.9, 0.2, 1] }}
+            >
+              <a className="btn p" href={CONTACT_INFO.resumeUrl} download {...mag}>
+                Download résumé <ArrowDown size={16} aria-hidden="true" />
+              </a>
+              <a className="btn" href="#contact" {...mag}>
+                Get in touch
+              </a>
+            </motion.div>
+          </div>
 
           <motion.div
-            className="cta"
-            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : undefined}
-            transition={{ duration: 0.75, delay: 0.42, ease: [0.2, 0.9, 0.2, 1] }}
+            className="pf-portrait"
+            initial={reducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }}
+            animate={ready ? { opacity: 1, y: 0, scale: 1 } : undefined}
+            transition={{ duration: 0.8, delay: 0.25, ease: [0.2, 0.9, 0.2, 1] }}
           >
-            <a className="btn p" href={CONTACT_INFO.resumeUrl} download {...mag}>
-              Download résumé <ArrowDown size={16} aria-hidden="true" />
-            </a>
-            <a className="btn" href="#contact" {...mag}>
-              Get in touch
-            </a>
+            <div className="pf-portrait-frame">
+              <img
+                src="/tejas-profile.webp"
+                alt="Tejas G — Full Stack Developer"
+                width={420}
+                height={336}
+                loading="eager"
+              />
+              <div className="pf-portrait-cap">
+                <b>Tejas G</b>
+                <span>Mandya, Karnataka · BCA ’26</span>
+              </div>
+            </div>
           </motion.div>
 
           <div className="stats">
@@ -175,17 +198,26 @@ export const Hero: React.FC<HeroProps> = ({ mode, ready }) => {
 
   return (
     <>
-      <section className="hero" ref={heroRef}>
+      <section className="hero hero-bg" ref={heroRef}>
         <div className="w hg">
           <div>
-            <motion.span
-              className="eye"
+            <motion.div
+              className="hero-top-row"
               initial={reducedMotion ? false : { opacity: 0, y: 18 }}
               animate={ready ? { opacity: 1, y: 0 } : undefined}
               transition={{ duration: 0.65, ease: [0.2, 0.9, 0.2, 1] }}
             >
-              Web design &amp; development studio · India
-            </motion.span>
+              <span className="eye">Web design &amp; development studio · India</span>
+              <span className="hero-founder">
+                <img
+                  src="/tejas-profile.webp"
+                  alt="Tejas G"
+                  width={28}
+                  height={28}
+                />
+                <span>Tejas G</span>
+              </span>
+            </motion.div>
 
             <h1 aria-label="Websites and software for businesses that don’t have one yet.">
               {STUDIO_WORDS.map((word, idx) => {

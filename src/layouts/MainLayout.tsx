@@ -7,6 +7,7 @@ import { Footer } from '../components/Footer';
 import { ModeSwitcher } from '../components/ModeSwitcher';
 import { ProjectModal } from '../components/ProjectModal';
 import { IntroLoader } from '../components/IntroLoader';
+import { TechIconSprite } from '../components/TechIconSprite';
 import type { ProjectItem, ViewMode } from '../types';
 
 interface MainLayoutProps {
@@ -36,6 +37,7 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
 }) => {
   return (
     <>
+      <TechIconSprite />
       <IntroLoader mode={mode} onComplete={onLoaderComplete} />
       <AmbientBackground />
       <div className="grain" aria-hidden="true" />

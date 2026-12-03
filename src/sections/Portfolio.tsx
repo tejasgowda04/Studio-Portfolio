@@ -5,6 +5,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { ProjectMockup } from '../components/ProjectMockup';
 import { PreviewQueueProvider } from '../components/PreviewQueueContext';
 import { SectionHeading } from '../components/SectionHeading';
+import { TechBadge } from '../components/TechBadge';
 import { useDeviceCapability } from '../hooks/useDeviceCapability';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 import type { ProjectItem } from '../types';
@@ -212,7 +213,7 @@ export const Portfolio: React.FC<PortfolioProps> = ({ onSelectProject }) => {
                 <p>{build.description}</p>
                 <div className="chips">
                   {build.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
+                    <TechBadge key={tag} label={tag} />
                   ))}
                 </div>
               </motion.div>

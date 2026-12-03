@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { PERSONAL_PROFILE } from '../data/studio';
+import { TechBadge } from '../components/TechBadge';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export const Profile: React.FC = () => {
@@ -23,8 +24,9 @@ export const Profile: React.FC = () => {
               {!imgError && (
                 <img
                   src={PERSONAL_PROFILE.photoSrc}
-                  alt={PERSONAL_PROFILE.name}
+                  alt="Tejas G — Full Stack Developer"
                   loading="lazy"
+                  style={{ objectPosition: '50% 18%' }}
                   onError={() => setImgError(true)}
                 />
               )}
@@ -43,7 +45,7 @@ export const Profile: React.FC = () => {
 
           <div className="chips">
             {PERSONAL_PROFILE.skills.map((skill) => (
-              <span key={skill}>{skill}</span>
+              <TechBadge key={skill} label={skill} />
             ))}
           </div>
         </motion.div>

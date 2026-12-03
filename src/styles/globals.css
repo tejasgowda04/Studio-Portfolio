@@ -294,6 +294,117 @@ section {
   padding: 112px 0 56px;
 }
 
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/bg-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(85% 75% at 50% 42%, #000, transparent 88%);
+  mask-image: radial-gradient(85% 75% at 50% 42%, #000, transparent 88%);
+}
+
+.hero-top-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-founder {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(165, 98, 43, 0.22);
+  font: 600 12px var(--b);
+  color: var(--ink);
+  box-shadow: 0 8px 20px -12px rgba(90, 50, 20, 0.35);
+}
+
+.hero-founder img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1.5px solid #d4a15b;
+}
+
+.pf-portrait {
+  display: flex;
+  justify-content: center;
+}
+
+.pf-portrait-frame {
+  position: relative;
+  width: min(82vw, 380px);
+  border-radius: 28px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(165, 98, 43, 0.24);
+  box-shadow: 0 30px 60px -28px rgba(90, 50, 20, 0.42);
+}
+
+.pf-portrait-frame img {
+  width: 100%;
+  aspect-ratio: 4 / 3.4;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border-radius: 20px;
+  display: block;
+}
+
+.pf-portrait-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding: 12px 8px 4px;
+}
+
+.pf-portrait-cap b {
+  font: 400 24px / 1 var(--s);
+  color: var(--ink);
+}
+
+.pf-portrait-cap span {
+  font: 500 11px var(--m);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #a5622b;
+}
+
+/* Subtle editorial studio texture for About, Services, Process, Experience */
+#about::before,
+#services::before,
+#process::before,
+#exp::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url('/bg-studio.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.16;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+}
+
+#about .w,
+#services .w,
+#process .w,
+#exp .w {
+  position: relative;
+  z-index: 1;
+}
+
 .hg {
   display: grid;
   gap: 30px;
@@ -2378,8 +2489,10 @@ h1 em .wd > span {
   pointer-events: none;
   background-image:
     linear-gradient(rgba(247, 242, 234, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(247, 242, 234, 0.035) 1px, transparent 1px);
-  background-size: 44px 44px;
+    linear-gradient(90deg, rgba(247, 242, 234, 0.035) 1px, transparent 1px),
+    url('/bg-contact.jpg');
+  background-size: 44px 44px, 44px 44px, cover;
+  background-position: 0 0, 0 0, center;
   -webkit-mask-image: radial-gradient(75% 65% at 50% 40%, #000, transparent);
   mask-image: radial-gradient(75% 65% at 50% 40%, #000, transparent);
 }

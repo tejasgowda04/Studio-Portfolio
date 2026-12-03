@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { ENGINEERING_HIGHLIGHTS, EXPERIENCES } from '../data/experience';
 import { SectionHeading } from '../components/SectionHeading';
+import { TechBadge } from '../components/TechBadge';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
 export const Experience: React.FC = () => {
@@ -69,7 +70,7 @@ export const Experience: React.FC = () => {
                   <div>
                     <div className="chips">
                       {item.chips.map((chip) => (
-                        <span key={chip}>{chip}</span>
+                        <TechBadge key={chip} label={chip} />
                       ))}
                     </div>
                     <ul>

@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 import type { ProjectItem } from '../types';
 import { ProjectMockup } from './ProjectMockup';
+import { TechBadge } from './TechBadge';
 import { CONTACT_INFO } from '../data/studio';
 import { useReducedMotion } from '../hooks/useReducedMotion';
 
@@ -122,7 +123,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
 
             <div className="chips" style={{ marginBottom: 22 }}>
               {project.tags.map((tag) => (
-                <span key={tag}>{tag}</span>
+                <TechBadge key={tag} label={tag} />
               ))}
             </div>
 

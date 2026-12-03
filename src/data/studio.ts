@@ -52,7 +52,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
 
 export const PERSONAL_PROFILE = {
   initials: 'TG',
-  photoSrc: 'tejas.jpg',
+  photoSrc: '/tejas-profile.webp',
   name: 'Tejas G',
   role: 'Full stack developer',
   location: 'Mandya, Karnataka',
