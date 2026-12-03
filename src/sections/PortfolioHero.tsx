@@ -30,7 +30,8 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
   const { isFinePointer, isLowPower } = useDeviceCapability();
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
 
-  const featuredProject = PROJECTS[0]; // Sri Sai Interiors
+  const featuredProject =
+    PROJECTS.find((p) => p.id === 'lockin-trading-journal') ?? PROJECTS[5];
 
   const handlePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     if (reducedMotion || isLowPower || !isFinePointer) return;
@@ -180,22 +181,34 @@ export const PortfolioHero: React.FC<PortfolioHeroProps> = ({
                 </pre>
               </div>
 
-              <button
-                type="button"
-                className="pf-mini-preview glass-panel"
-                onClick={() => onSelectProject?.(featuredProject)}
-                aria-label={`Inspect ${featuredProject.name}`}
-              >
-                <div
-                  className="pf-mini-swatch"
-                  style={{ background: featuredProject.gradient }}
-                />
-                <div className="pf-mini-info">
-                  <small>Featured build</small>
-                  <b>{featuredProject.name}</b>
-                </div>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </button>
+              <div className="pf-mini-preview glass-panel">
+                <button
+                  type="button"
+                  className="pf-mini-trigger"
+                  onClick={() => onSelectProject?.(featuredProject)}
+                  aria-label={`Inspect ${featuredProject.name} details`}
+                >
+                  <div
+                    className="pf-mini-swatch"
+                    style={{ background: featuredProject.gradient }}
+                  />
+                  <div className="pf-mini-info">
+                    <small>Featured build</small>
+                    <b>{featuredProject.name}</b>
+                  </div>
+                </button>
+                {featuredProject.url && (
+                  <a
+                    className="pf-mini-link"
+                    href={featuredProject.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open ${featuredProject.name} live website`}
+                  >
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
             </div>
 
             {/* Technology badges */}

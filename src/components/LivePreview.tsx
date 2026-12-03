@@ -21,8 +21,6 @@ export const LivePreview: React.FC<LivePreviewProps> = ({ project }) => {
   const isActive = activeIds.includes(project.id);
   const [scale, setScale] = useState(0.3);
   const [frameHeight, setFrameHeight] = useState(1800);
-  const [progress, setProgress] = useState(0);
-  const [loaded, setLoaded] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
@@ -51,7 +49,7 @@ export const LivePreview: React.FC<LivePreviewProps> = ({ project }) => {
     };
   }, []);
 
-  // Viewport observer: request preview slot when approaching viewport, release when scrolled away
+  // Viewport observer: preload when approaching viewport, release only when far offscreen
   useEffect(() => {
     if (isLowPower || !project.url) return;
     const el = containerRef.current;
@@ -59,13 +57,13 @@ export const LivePreview: React.FC<LivePreviewProps> = ({ project }) => {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.35) {
+        if (entry.isIntersecting) {
           requestSlot(project.id);
-        } else if (entry.intersectionRatio === 0) {
+        } else {
           releaseSlot(project.id);
         }
       },
-      { threshold: [0, 0.35], rootMargin: '200px 0px 260px 0px' }
+      { threshold: 0.01, rootMargin: '500px 0px 600px 0px' }
     );
 
     observer.observe(el);
@@ -75,78 +73,34 @@ export const LivePreview: React.FC<LivePreviewProps> = ({ project }) => {
     };
   }, [isLowPower, project.id, project.url, requestSlot, releaseSlot]);
 
-  // Reset states when deactivated
+  // Reset ready/failed state when deactivated
   useEffect(() => {
     if (!isActive) {
-      setProgress(0);
-      setLoaded(false);
       setReady(false);
       setFailed(false);
     }
   }, [isActive]);
 
-  // Progress animation & graceful timeout handling
+  // Fallback timeout if external site blocks framing or fails to load
   useEffect(() => {
     if (!isActive || ready || failed) return;
-
-    const start = performance.now();
-    const loadTimestampRef = { time: loaded ? performance.now() : 0 };
-
-    const interval = window.setInterval(() => {
-      const now = performance.now();
-      if (loaded) {
-        const elapsedSinceLoad = now - loadTimestampRef.time;
-        setProgress(38 + 58 * Math.min(1, elapsedSinceLoad / 2600));
-      } else {
-        setProgress(38 * (1 - Math.exp(-(now - start) / 2200)));
-      }
-    }, 120);
-
-    const readyTimer = loaded
-      ? window.setTimeout(() => {
-          setProgress(100);
-          setReady(true);
-        }, 1800)
-      : 0;
-
-    // Fallback timeout if external site blocks framing or takes >12s
-    const hardTimeout = window.setTimeout(() => {
-      if (!loaded) {
-        setFailed(true);
-      } else {
-        setProgress(100);
-        setReady(true);
-      }
-    }, 12000);
-
-    return () => {
-      window.clearInterval(interval);
-      if (readyTimer) window.clearTimeout(readyTimer);
-      window.clearTimeout(hardTimeout);
-    };
-  }, [isActive, loaded, ready, failed]);
+    const timeout = window.setTimeout(() => {
+      setFailed(true);
+    }, 10000);
+    return () => window.clearTimeout(timeout);
+  }, [isActive, ready, failed]);
 
   // Listen for postMessage tg-ready from sites that support it
   useEffect(() => {
     if (!isActive || failed) return;
     const onMessage = (e: MessageEvent) => {
       if (e.data === 'tg-ready' && iframeRef.current?.contentWindow === e.source) {
-        setProgress(100);
         setReady(true);
       }
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [isActive, failed]);
-
-  const statusText =
-    progress >= 100
-      ? 'Ready'
-      : progress < 40
-        ? 'Connecting'
-        : progress < 80
-          ? 'Loading homepage'
-          : 'Finishing touches';
 
   const iframeSrc = project.url
     ? `${project.url}${project.url.includes('?') ? '&' : '?'}preview=1`
@@ -163,40 +117,28 @@ export const LivePreview: React.FC<LivePreviewProps> = ({ project }) => {
       </div>
 
       <div ref={containerRef} className={`lv ${ready ? 'ok' : ''}`}>
+        {/* Instant visual representation — visible immediately with zero loading screen */}
         <ProjectMockup project={project} />
 
+        {/* Progressive live iframe loads in background and replaces static preview on load */}
         {isActive && !failed && !isLowPower && iframeSrc && (
-          <>
-            {!ready && (
-              <div className="pl" aria-hidden="true">
-                <div className="pbar">
-                  <b style={{ width: `${Math.round(progress)}%` }} />
-                </div>
-                <div className="pm">
-                  <span>{statusText}</span>
-                  <span>{Math.round(progress)}%</span>
-                </div>
-              </div>
-            )}
-
-            <iframe
-              ref={iframeRef}
-              src={iframeSrc}
-              title={`Live preview of ${project.name}`}
-              tabIndex={-1}
-              aria-hidden="true"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              sandbox="allow-scripts allow-same-origin allow-forms"
-              className={ready ? 'ready' : ''}
-              style={{
-                height: `${frameHeight}px`,
-                transform: `scale(${scale})`,
-              }}
-              onLoad={() => setLoaded(true)}
-              onError={() => setFailed(true)}
-            />
-          </>
+          <iframe
+            ref={iframeRef}
+            src={iframeSrc}
+            title={`Live preview of ${project.name}`}
+            tabIndex={-1}
+            aria-hidden="true"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            sandbox="allow-scripts allow-same-origin allow-forms"
+            className={ready ? 'ready' : ''}
+            style={{
+              height: `${frameHeight}px`,
+              transform: `scale(${scale})`,
+            }}
+            onLoad={() => setReady(true)}
+            onError={() => setFailed(true)}
+          />
         )}
       </div>
     </div>

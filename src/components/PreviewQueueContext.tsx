@@ -17,7 +17,7 @@ export const PreviewQueueProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const { isDesktop, isLowPower } = useDeviceCapability();
-  const limit = isLowPower ? 1 : isDesktop ? 2 : 1;
+  const limit = isLowPower ? 1 : isDesktop ? 4 : 2;
   const [activeIds, setActiveIds] = useState<string[]>([]);
 
   const requestSlot = useCallback(
